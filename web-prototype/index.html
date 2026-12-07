@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Connected Vehicle Cluster</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-icon">◈</span>
+                <div>
+                    <h1>DRIVE<span>SYNC</span></h1>
+                    <p>SMART VEHICLE SYSTEM</p>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot" id="bleDot"></span>
+                <span id="bleText">CONNECTED</span>
+                <span class="divider"></span>
+                <span id="clock">--:--</span>
+            </div>
+        </header>
+
+        <section class="dashboard">
+
+            <div class="panel energy-panel">
+                <div class="panel-heading">
+                    <span>BATTERY</span>
+                    <span class="panel-icon">ϟ</span>
+                </div>
+
+                <div class="gauge" id="batteryGauge">
+                    <div class="gauge-inner">
+                        <span class="gauge-value" id="batteryValue">82</span>
+                        <span class="gauge-unit">%</span>
+                    </div>
+                </div>
+
+                <p class="gauge-caption" id="batteryCaption">OPTIMAL VOLTAGE</p>
+                <div class="metric-row">
+                    <span>POWER STATUS</span>
+                    <strong id="batteryStatus">NORMAL</strong>
+                </div>
+            </div>
+
+            <div class="center-panel">
+                <div class="welcome-label">VEHICLE OVERVIEW</div>
+                <h2>YOUR JOURNEY<br><span>STARTS HERE.</span></h2>
+
+                <div class="vehicle-visual">
+                    <div class="vehicle-glow"></div>
+                    <svg viewBox="0 0 440 150" role="img"
+                         aria-label="Stylized vehicle illustration">
+                        <path d="M65 102 L82 73 Q92 62 126 58 L161 29
+                                 Q172 20 192 20 L278 20 Q298 20 312 37
+                                 L344 65 L371 74 Q388 81 392 102
+                                 L383 116 L55 116 Z"
+                              fill="#10263b" stroke="#55d9ef"
+                              stroke-width="2.5"/>
+                        <path d="M171 31 L143 61 L218 61 L218 31 Z"
+                              fill="#1d526b" stroke="#55d9ef"
+                              stroke-width="1.5"/>
+                        <path d="M229 31 L229 61 L331 61 L302 36
+                                 Q293 29 278 29 Z"
+                              fill="#1d526b" stroke="#55d9ef"
+                              stroke-width="1.5"/>
+                        <path d="M83 76 L357 76" stroke="#55d9ef"
+                              stroke-width="1" opacity=".45"/>
+                        <path d="M58 101 L390 101" stroke="#55d9ef"
+                              stroke-width="2"/>
+                        <circle cx="117" cy="112" r="19" fill="#08111d"
+                                stroke="#55d9ef" stroke-width="3"/>
+                        <circle cx="117" cy="112" r="8" fill="#55d9ef"/>
+                        <circle cx="337" cy="112" r="19" fill="#08111d"
+                                stroke="#55d9ef" stroke-width="3"/>
+                        <circle cx="337" cy="112" r="8" fill="#55d9ef"/>
+                        <path d="M65 86 L88 86 M364 86 L387 86"
+                              stroke="#b7f5ff" stroke-width="4"
+                              stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="center-footer">
+                    <span>SMART CONNECTIVITY</span>
+                    <span class="live-indicator">● SYSTEM ONLINE</span>
+                </div>
+            </div>
+
+            <div class="panel energy-panel">
+                <div class="panel-heading">
+                    <span>FUEL LEVEL</span>
+                    <span class="panel-icon">⛽</span>
+                </div>
+
+                <div class="gauge fuel-gauge" id="fuelGauge">
+                    <div class="gauge-inner">
+                        <span class="gauge-value" id="fuelValue">64</span>
+                        <span class="gauge-unit">%</span>
+                    </div>
+                </div>
+
+                <p class="gauge-caption" id="fuelCaption">FUEL AVAILABLE</p>
+                <div class="metric-row">
+                    <span>FUEL STATUS</span>
+                    <strong id="fuelStatus">NORMAL</strong>
+                </div>
+            </div>
+
+            <div class="panel navigation-panel">
+                <div class="nav-heading">
+                    <div>
+                        <span class="eyebrow">LIVE NAVIGATION</span>
+                        <h3>ROUTE GUIDANCE</h3>
+                    </div>
+                    <span class="nav-badge">GPS SIMULATION</span>
+                </div>
+
+                <div class="nav-content">
+                    <div class="turn-icon" id="turnIcon">↰</div>
+                    <div class="turn-details">
+                        <p>NEXT DIRECTION</p>
+                        <h2 id="navInstruction">Turn left</h2>
+                        <span id="navDistance">100 m ahead</span>
+                    </div>
+                    <div class="nav-arrow">›</div>
+                </div>
+
+                <div class="destination">
+                    <span>DESTINATION</span>
+                    <strong id="destination">City Centre</strong>
+                </div>
+            </div>
+
+            <div class="panel alerts-panel">
+                <div class="panel-heading">
+                    <span>VEHICLE ALERTS</span>
+                    <span class="alert-count" id="alertCount">0</span>
+                </div>
+                <div id="alertList" class="alert-list">
+                    <div class="no-alert">✓ All systems operating normally</div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>DRIVESYNC INSTRUMENT CLUSTER</span>
+            <span>PROTOTYPE V1.0 · SOFTWARE SIMULATION</span>
+        </footer>
+
+        <section class="test-controls">
+            <div class="controls-heading">
+                <div>
+                    <h2>Simulation Controls</h2>
+                    <p>Change values to test the dashboard response.</p>
+                </div>
+                <button id="bleToggle" class="control-button">Disconnect BLE</button>
+            </div>
+
+            <div class="control-grid">
+                <label>
+                    Battery level: <strong id="batterySliderValue">82%</strong>
+                    <input id="batterySlider" type="range"
+                           min="0" max="100" value="82">
+                </label>
+
+                <label>
+                    Fuel level: <strong id="fuelSliderValue">64%</strong>
+                    <input id="fuelSlider" type="range"
+                           min="0" max="100" value="64">
+                </label>
+            </div>
+
+            <div class="nav-controls">
+                <button class="control-button" id="leftTurn">Left turn</button>
+                <button class="control-button" id="rightTurn">Right turn</button>
+                <button class="control-button" id="straight">Go straight</button>
+                <button class="control-button" id="nextDistance">Update distance</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

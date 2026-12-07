@@ -1,0 +1,40 @@
+@"
+# Original simulator backup - do not upload twice
+/lv_port_pc_vscode/
+
+# IDE settings
+/.vscode/
+.idea/
+
+# Build output
+**/build/
+**/out/
+**/Debug/
+**/Release/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.i
+*.log
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+
+# Node.js
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Android
+.gradle/
+local.properties
+*.iml
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+"@ | Set-Content .gitignore
