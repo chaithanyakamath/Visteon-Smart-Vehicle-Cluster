@@ -1,6 +1,7 @@
 
 #include "lvgl/lvgl.h"
 #include "dashboard.h"
+#include "vehicle_data.h"
 
 #define COLOR_BG       0x07111F
 #define COLOR_PANEL    0x101F32
@@ -17,9 +18,6 @@ static lv_obj_t *battery_value;
 static lv_obj_t *battery_voltage;
 static lv_obj_t *fuel_value;
 static lv_obj_t *fuel_range;
-
-static int battery_level = 82;
-static int fuel_level = 64;
 
 static lv_obj_t *create_panel(lv_obj_t *parent,
                               int x, int y, int width, int height)
@@ -88,35 +86,24 @@ static lv_obj_t *create_gauge(lv_obj_t *parent,
     return bar;
 }
 
-/* Runs every second and updates simulated vehicle values. */
-static void update_vehicle_data(lv_timer_t *timer)
+void dashboard_update(void)
 {
-    (void)timer;
+    vehicle_data_t data = vehicle_data_get();
 
-    battery_level--;
+    lv_bar_set_value(battery_bar, data.battery_percent, LV_ANIM_ON);
+    lv_bar_set_value(fuel_bar, data.fuel_percent, LV_ANIM_ON);
 
-    if(battery_level < 20) {
-        battery_level = 82;
-    }
+    lv_label_set_text_fmt(battery_value, "%d%%",
+                          data.battery_percent);
 
-    fuel_level--;
+    lv_label_set_text_fmt(battery_voltage, "Voltage: %.1f V",
+                          data.battery_voltage);
 
-    if(fuel_level < 15) {
-        fuel_level = 64;
-    }
+    lv_label_set_text_fmt(fuel_value, "%d%%",
+                          data.fuel_percent);
 
-    int voltage = 11 + (battery_level * 18) / 100;
-    int range = fuel_level * 5;
-
-    lv_bar_set_value(battery_bar, battery_level, LV_ANIM_ON);
-    lv_bar_set_value(fuel_bar, fuel_level, LV_ANIM_ON);
-
-    lv_label_set_text_fmt(battery_value, "%d%%", battery_level);
-    lv_label_set_text_fmt(battery_voltage, "Voltage: %d.%d V",
-                          voltage, battery_level % 10);
-
-    lv_label_set_text_fmt(fuel_value, "%d%%", fuel_level);
-    lv_label_set_text_fmt(fuel_range, "Range: %d km", range);
+    lv_label_set_text_fmt(fuel_range, "Range: %d km",
+                          data.fuel_range_km);
 }
 
 void dashboard_create(void)
@@ -144,9 +131,9 @@ void dashboard_create(void)
                                  15, 42, 24, COLOR_GREEN);
 
     battery_bar = create_gauge(battery, 15, 82, 165,
-                               COLOR_GREEN, battery_level);
+                               COLOR_GREEN, 82);
 
-    battery_voltage = create_label(battery, "Voltage: 12.6 V",
+    battery_voltage = create_label(battery, "Voltage: 12.5 V",
                                    15, 105, 14, COLOR_WHITE);
 
     /* Fuel panel */
@@ -158,7 +145,7 @@ void dashboard_create(void)
                               15, 42, 24, COLOR_ORANGE);
 
     fuel_bar = create_gauge(fuel, 15, 82, 165,
-                            COLOR_ORANGE, fuel_level);
+                            COLOR_ORANGE, 64);
 
     fuel_range = create_label(fuel, "Range: 320 km",
                               15, 105, 14, COLOR_WHITE);
@@ -188,6 +175,5 @@ void dashboard_create(void)
     create_label(screen, "SIMULATION MODE",
                  630, 445, 14, COLOR_MUTED);
 
-    /* Update values every 1000 milliseconds. */
-    lv_timer_create(update_vehicle_data, 1000, NULL);
+    dashboard_update();
 }
