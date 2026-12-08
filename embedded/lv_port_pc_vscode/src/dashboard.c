@@ -1,7 +1,14 @@
-
 #include "lvgl/lvgl.h"
 #include "dashboard.h"
 #include "vehicle_data.h"
+#include "navigation_data.h"
+
+static lv_obj_t *vehicle_status_label;
+static lv_obj_t *vehicle_message_label;
+
+static lv_obj_t *navigation_direction_label;
+static lv_obj_t *navigation_distance_label;
+
 
 #define COLOR_BG       0x07111F
 #define COLOR_PANEL    0x101F32
@@ -89,6 +96,43 @@ static lv_obj_t *create_gauge(lv_obj_t *parent,
 void dashboard_update(void)
 {
     vehicle_data_t data = vehicle_data_get();
+        /* Vehicle warning system */
+    if (data.battery_percent < 30 && data.fuel_percent < 20)
+    {
+        lv_label_set_text(vehicle_status_label, "WARNING");
+        lv_label_set_text(vehicle_message_label, "Check battery and fuel");
+
+        lv_obj_set_style_text_color(
+            vehicle_status_label, lv_color_hex(0xFF3333), 0
+        );
+    }
+    else if (data.battery_percent < 30)
+    {
+        lv_label_set_text(vehicle_status_label, "LOW BATTERY");
+        lv_label_set_text(vehicle_message_label, "Check battery level");
+
+        lv_obj_set_style_text_color(
+            vehicle_status_label, lv_color_hex(0xFF3333), 0
+        );
+    }
+    else if (data.fuel_percent < 20)
+    {
+        lv_label_set_text(vehicle_status_label, "LOW FUEL");
+        lv_label_set_text(vehicle_message_label, "Refuel soon");
+
+        lv_obj_set_style_text_color(
+            vehicle_status_label, lv_color_hex(0xFFAA00), 0
+        );
+    }
+    else
+    {
+        lv_label_set_text(vehicle_status_label, "SYSTEM NORMAL");
+        lv_label_set_text(vehicle_message_label, "All systems operational");
+
+        lv_obj_set_style_text_color(
+            vehicle_status_label, lv_color_hex(0x00DD88), 0
+        );
+    }
 
     lv_bar_set_value(battery_bar, data.battery_percent, LV_ANIM_ON);
     lv_bar_set_value(fuel_bar, data.fuel_percent, LV_ANIM_ON);
@@ -104,6 +148,23 @@ void dashboard_update(void)
 
     lv_label_set_text_fmt(fuel_range, "Range: %d km",
                           data.fuel_range_km);
+
+
+/* Get navigation data from navigation module */
+navigation_data_update();
+
+navigation_data_t nav = navigation_data_get();
+
+lv_label_set_text(
+    navigation_direction_label,
+    nav.instruction
+);
+
+lv_label_set_text_fmt(
+    navigation_distance_label,
+    "%d m",
+    nav.distance_m
+);
 }
 
 void dashboard_create(void)
@@ -154,16 +215,26 @@ void dashboard_create(void)
     lv_obj_t *vehicle = create_panel(screen, 525, 95, 250, 145);
 
     create_label(vehicle, "VEHICLE STATUS", 15, 12, 14, COLOR_MUTED);
-    create_label(vehicle, "SYSTEM NORMAL", 15, 48, 24, COLOR_GREEN);
-    create_label(vehicle, "All systems operational",
-                 15, 92, 14, COLOR_WHITE);
+
+    vehicle_status_label = create_label(
+        vehicle, "SYSTEM NORMAL", 15, 48, 24, COLOR_GREEN
+    );
+
+    vehicle_message_label = create_label(
+        vehicle, "All systems operational", 15, 92, 14, COLOR_WHITE
+    );
 
     /* Navigation panel */
     lv_obj_t *navigation = create_panel(screen, 25, 265, 750, 155);
 
     create_label(navigation, "NAVIGATION", 18, 12, 14, COLOR_MUTED);
-    create_label(navigation, "TURN LEFT", 18, 48, 24, COLOR_CYAN);
-    create_label(navigation, "100 m", 18, 88, 24, COLOR_WHITE);
+    navigation_direction_label = create_label(
+    navigation, "TURN LEFT", 15, 48, 24, COLOR_WHITE
+);
+
+    navigation_distance_label = create_label(
+        navigation, "100 m", 15, 92, 20, COLOR_CYAN
+    );
 
     create_label(navigation, "Navigation data is simulated",
                  450, 55, 14, COLOR_MUTED);

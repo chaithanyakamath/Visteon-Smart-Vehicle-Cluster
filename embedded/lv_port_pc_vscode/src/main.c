@@ -8,6 +8,7 @@
 #include "dashboard.h"
 #include "vehicle_data.h"
 #include "sensor_simulator.h"
+#include "navigation_data.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -36,6 +37,7 @@ int main(void)
 
     vehicle_data_init();
     sensor_simulator_init();
+    navigation_data_init();
 
     lv_lock();
 

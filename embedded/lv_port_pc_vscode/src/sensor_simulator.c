@@ -1,8 +1,8 @@
 
 #include "sensor_simulator.h"
 
-static int battery_level = 82;
-static int fuel_level = 64;
+static int battery_level = 25;
+static int fuel_level = 19;
 
 void sensor_simulator_init(void)
 {
@@ -23,7 +23,7 @@ vehicle_data_t sensor_simulator_read(void)
     fuel_level--;
 
     if(fuel_level < 15) {
-        fuel_level = 64;
+        fuel_level = 19;
     }
 
     data.battery_percent = battery_level;
